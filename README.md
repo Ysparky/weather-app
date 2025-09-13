@@ -62,6 +62,21 @@ Opciones disponibles:
 - ⚠️ **Manejo de errores**: Mensajes informativos para diferentes tipos de error
 - 🔒 **Permisos**: Solicitud inteligente de permisos de ubicación
 
+## 📱 Capturas de Pantalla
+
+<div align="center">
+  <img src="https://github.com/Ysparky/weather-app/raw/main/_screenshots/initial_screen.png" alt="Pantalla inicial" width="200"/>
+  <img src="https://github.com/Ysparky/weather-app/raw/main/_screenshots/current_weather.png" alt="Clima actual" width="200"/>
+  <img src="https://github.com/Ysparky/weather-app/raw/main/_screenshots/weather_by_city.png" alt="Búsqueda por ciudad" width="200"/>
+  <img src="https://github.com/Ysparky/weather-app/raw/main/_screenshots/foreground.png" alt="Vista completa" width="200"/>
+</div>
+
+### Características visuales:
+- **Pantalla inicial**: Interfaz limpia con búsqueda y ubicación
+- **Clima actual**: Información detallada con iconos y datos meteorológicos
+- **Búsqueda por ciudad**: Funcionalidad de búsqueda con resultados precisos
+- **Pronóstico extendido**: Vista de 5 días con scroll horizontal
+
 ## 📁 Estructura del Proyecto
 
 ```
