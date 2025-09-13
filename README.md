@@ -1,50 +1,121 @@
-# Welcome to your Expo app 👋
+# Aplicación del Clima con Arquitectura MVVM 🌤️
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Una aplicación móvil desarrollada con React Native y Expo que implementa el patrón de arquitectura **MVVM (Model-View-ViewModel)** para mostrar información meteorológica usando la API de OpenWeatherMap.
 
-## Get started
+## 🎯 Objetivo del Proyecto
 
-1. Install dependencies
+Desarrollar una aplicación móvil que demuestre la implementación del patrón MVVM con:
+- Consumo de API público (OpenWeatherMap)
+- Separación clara de responsabilidades
+- Interfaz moderna y funcional
+- Manejo robusto de errores y estados de carga
 
-   ```bash
-   npm install
-   ```
+## 🏗️ Arquitectura MVVM
 
-2. Start the app
+### Model (Modelo)
+- **Ubicación**: `/models/`, `/services/`
+- **Responsabilidad**: Manejo de datos, API calls, servicios de ubicación
+- **Archivos**: `WeatherModels.ts`, `WeatherService.ts`, `LocationService.ts`
 
-   ```bash
-   npx expo start
-   ```
+### View (Vista)
+- **Ubicación**: `/components/`, `/screens/`
+- **Responsabilidad**: Interfaz de usuario, renderizado, eventos
+- **Archivos**: `WeatherScreen.tsx`, `WeatherCard.tsx`, `ForecastCard.tsx`, etc.
 
-In the output, you'll find options to open the app in a
+### ViewModel
+- **Ubicación**: `/viewmodels/`
+- **Responsabilidad**: Lógica de presentación, gestión de estado
+- **Archivo**: `WeatherViewModel.ts`
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🚀 Configuración e Instalación
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+### 1. Instalar dependencias
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Configurar API Key
+1. Obtén una API key gratuita de [OpenWeatherMap](https://openweathermap.org/api)
+2. Reemplaza `YOUR_API_KEY_HERE` en `screens/WeatherScreen.tsx`:
+```typescript
+const OPENWEATHER_API_KEY = 'tu_api_key_aqui';
+```
 
-## Learn more
+### 3. Ejecutar la aplicación
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Opciones disponibles:
+- **Expo Go**: Escanea el código QR con la app Expo Go
+- **Simulador iOS**: Presiona `i` en la terminal
+- **Emulador Android**: Presiona `a` en la terminal
+- **Web**: Presiona `w` en la terminal
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## ✨ Funcionalidades
 
-## Join the community
+- 🌍 **Clima por ubicación GPS**: Obtiene automáticamente el clima de tu ubicación
+- 🔍 **Búsqueda por ciudad**: Busca el clima de cualquier ciudad del mundo
+- 📅 **Pronóstico 5 días**: Muestra el pronóstico extendido
+- 🔄 **Actualización manual**: Pull-to-refresh para actualizar datos
+- 📱 **Interfaz moderna**: Diseño limpio y responsive
+- ⚠️ **Manejo de errores**: Mensajes informativos para diferentes tipos de error
+- 🔒 **Permisos**: Solicitud inteligente de permisos de ubicación
 
-Join our community of developers creating universal apps.
+## 📁 Estructura del Proyecto
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+weather-app/
+├── models/                 # MODEL LAYER
+│   ├── WeatherModels.ts   # Interfaces y tipos de datos
+│   └── WeatherService.ts  # Servicio de API del clima
+├── services/              # MODEL LAYER
+│   └── LocationService.ts # Servicio de ubicación
+├── viewmodels/            # VIEWMODEL LAYER
+│   └── WeatherViewModel.ts # Lógica de presentación
+├── components/            # VIEW LAYER
+│   ├── WeatherCard.tsx    # Tarjeta del clima actual
+│   ├── ForecastCard.tsx   # Tarjeta de pronóstico
+│   ├── SearchBar.tsx      # Barra de búsqueda
+│   ├── LoadingScreen.tsx  # Pantalla de carga
+│   └── ErrorScreen.tsx    # Pantalla de error
+├── screens/               # VIEW LAYER
+│   └── WeatherScreen.tsx  # Pantalla principal
+└── MVVM_DOCUMENTATION.md  # Documentación detallada
+```
+
+## 🛠️ Tecnologías Utilizadas
+
+- **React Native + Expo**: Framework de desarrollo móvil
+- **TypeScript**: Tipado estático
+- **Axios**: Cliente HTTP para API calls
+- **Expo Location**: Servicios de geolocalización
+- **OpenWeatherMap API**: Datos meteorológicos
+- **React Hooks**: Gestión de estado
+
+## 🔧 Desarrollo
+
+### Comandos útiles
+```bash
+# Iniciar en modo desarrollo
+npm start
+
+# Ejecutar en iOS
+npm run ios
+
+# Ejecutar en Android
+npm run android
+
+# Ejecutar en web
+npm run web
+
+# Linting
+npm run lint
+```
+
+## 📝 Notas Importantes
+
+1. **API Key requerida**: La aplicación necesita una API key válida de OpenWeatherMap
+2. **Permisos de ubicación**: Se solicitan automáticamente para funcionalidad GPS
+3. **Conexión a internet**: Requerida para obtener datos del clima
+4. **Compatibilidad**: Funciona en iOS, Android y Web
